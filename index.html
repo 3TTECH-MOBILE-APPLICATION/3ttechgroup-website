@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3ttech Group</title>
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=panchang@500,700,400,600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@400,700,500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@700,500,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/styles/main.scss" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__logo">3ttech</div>
+      <ul class="header__nav">
+        <li class="header__nav_item header__nav_item--active">Home</li>
+        <li class="header__nav_item">About</li>
+        <li class="header__nav_item">Services</li>
+        <li class="header__nav_item">Projects</li>
+        <li class="header__nav_item">Contact Us</li>
+      </ul>
+    </header>
+    <main>
+      <section class="sect hero">
+        <h1>Hero text that is <span class="decorate_text"> long </span></h1>
+        <p>Who needs a hero when you are wicos</p>
+        <button class="btn">Contact Us</button>
+      </section>
+      <section class="sect sect--row">
+        <div class="flex-1">
+          <h2>About</h2>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga odit
+            iusto laboriosam dolor quis, in distinctio possimus ad?
+          </p>
+        </div>
+        <div class="flex-1"></div>
+      </section>
+      <section class="sect text--center">
+        <div>
+          <h2>Services</h2>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga odit
+            iusto laboriosam dolor quis, in distinctio possimus ad?
+          </p>
+        </div>
+        <div class="card_list">
+          <div class="card">
+            <div class="card__top"></div>
+            <div class="card__content">
+              <h3>Card Title</h3>
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga
+                odit iusto laboriosam dolor quis, in distinctio possimus ad?
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__top"></div>
+            <div class="card__content">
+              <h3>Card Title</h3>
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga
+                odit iusto laboriosam dolor quis, in distinctio possimus ad?
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__top"></div>
+            <div class="card__content">
+              <h3>Card Title</h3>
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga
+                odit iusto laboriosam dolor quis, in distinctio possimus ad?
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="skills_slider">SKILLS</div>
+      </section>
+      <section class="sect">
+        <div class="text--center sect__title max_w--lg">
+          <h2>Projects</h2>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga odit
+            iusto laboriosam dolor quis, in distinctio possimus ad?
+          </p>
+        </div>
+        <div class="grid">
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </section>
+      <section class="sect sect--row">
+        <div class="flex-1">
+          <h2>Contact Us</h2>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga odit
+            iusto laboriosam dolor quis, in distinctio possimus ad?
+          </p>
+        </div>
+        <div class="flex-1">
+          <form action="">
+            <div class="input_group">
+              <div class="form_group">
+                <input type="text" class="form-control" id="name" />
+                <label for="name">Name</label>
+              </div>
+              <div class="form_group">
+                <input type="text" class="form-control" id="company" />
+                <label for="company">Company</label>
+              </div>
+            </div>
+            <div class="input_group">
+              <div class="form_group">
+                <input type="text" class="form-control" id="email" />
+                <label for="email">Email</label>
+              </div>
+              <div class="form_group">
+                <input type="text" class="form-control" id="phone" />
+                <label for="phone">Phone</label>
+              </div>
+            </div>
+            <div class="form_group">
+              <textarea name="message" id="" cols="30" rows="10"></textarea>
+              <label for="message">Message</label>
+            </div>
+            <div class="input_group">
+              <button class="btn">Send a message</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer></footer>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

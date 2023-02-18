@@ -14,6 +14,10 @@
       rel="stylesheet"
     />
     <link
+      href="https://api.fontshare.com/v2/css?f[]=britney@400,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
       href="https://api.fontshare.com/v2/css?f[]=satoshi@700,500,400&display=swap"
       rel="stylesheet"
     />
@@ -22,22 +26,46 @@
   </head>
   <body>
     <header class="header">
-      <div class="header__logo">3ttech</div>
+      <div class="header__logo">
+        <img src="/logo2.png" width="120" alt="3ttech group logo" />
+      </div>
       <ul class="header__nav">
-        <li class="header__nav_item header__nav_item--active">Home</li>
-        <li class="header__nav_item">About</li>
-        <li class="header__nav_item">Services</li>
-        <li class="header__nav_item">Projects</li>
-        <li class="header__nav_item">Contact Us</li>
+        <li
+          data-target="home"
+          class="header__nav_item header__nav_item--active"
+        >
+          <a href="#home"> Home </a>
+        </li>
+        <li data-target="about" class="header__nav_item">
+          <a href="#about"> About </a>
+        </li>
+        <li data-target="services" class="header__nav_item">
+          <a href="#services"> Services </a>
+        </li>
+        <li data-target="projects" class="header__nav_item">
+          <a href="#projects"> Projects </a>
+        </li>
+        <li data-target="contact" class="header__nav_item">
+          <a href="#contact"> Contact Us </a>
+        </li>
       </ul>
     </header>
     <main>
-      <section class="sect hero">
-        <h1>Hero text that is <span class="decorate_text"> long </span></h1>
-        <p>Who needs a hero when you are wicos</p>
-        <button class="btn">Contact Us</button>
+      <section id="home" class="sect text--center hero">
+        <div class="hero__content">
+          <h1>Hero text that is long</h1>
+          <!-- <span class="decorate_text"> long </span> -->
+          <p>Who needs a hero when you are wicos</p>
+          <button class="btn btn--hero btn--hero-alt">Contact Us</button>
+        </div>
+        <div class="hero__content hero__content--front">
+          <h1>Hero text that is long</h1>
+          <!-- <span class="decorate_text"> long </span> -->
+          <p>Who needs a hero when you are wicos</p>
+          <button class="btn btn--hero">Contact Us</button>
+        </div>
       </section>
-      <section class="sect sect--row">
+      <section id="about" class="sect sect--row">
         <div class="flex-1">
           <h2>About</h2>
           <p>
@@ -45,10 +73,12 @@
             iusto laboriosam dolor quis, in distinctio possimus ad?
           </p>
         </div>
-        <div class="flex-1"></div>
+        <div class="flex-1">
+          <img src="" alt="" class="about_img" />
+        </div>
       </section>
-      <section class="sect text--center">
-        <div>
+      <section id="services" class="sect text--center">
+        <div class="text--center sect__title max_w--lg">
           <h2>Services</h2>
           <p>
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga odit
@@ -89,7 +119,7 @@
         </div>
         <div class="skills_slider">SKILLS</div>
       </section>
-      <section class="sect">
+      <section id="projects" class="sect">
         <div class="text--center sect__title max_w--lg">
           <h2>Projects</h2>
           <p>
@@ -106,7 +136,7 @@
           <div></div>
         </div>
       </section>
-      <section class="sect sect--row">
+      <section id="contact" class="sect sect--row">
         <div class="flex-1">
           <h2>Contact Us</h2>
           <p>

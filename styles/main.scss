@@ -12,6 +12,7 @@
 }
 
 body {
+  background: #fefeff;
   font-family: "Satoshi", sans-serif;
 }
 
@@ -32,6 +33,7 @@ body {
   //   padding: 1em;
   text-align: center;
   display: flex;
+  width: 100%;
   justify-content: space-between;
   position: sticky;
   background: #fff;
@@ -70,9 +72,16 @@ body {
     text-align: right;
     justify-content: end;
     opacity: 0.7;
-    transform: translateY(100%);
+    transform: translateY(100%) scale(0.9);
+    transform-origin: right;
+    cursor: pointer;
     transition: all 0.3s ease-in-out;
+    a {
+      color: #000;
+      text-decoration: none;
+    }
     &::after {
+      transition: all 0.2s ease;
       content: "";
       display: inline-block;
       width: 1em;
@@ -82,6 +91,7 @@ body {
     }
     &--active {
       opacity: 1;
+      transform: translateY(100%) scale(1);
       &::after {
         width: 2em;
       }
@@ -91,8 +101,13 @@ body {
 
 .sect {
   padding: 8em;
-  @media only screen and (max-width: 600px) {
+  padding-bottom: 0em;
+  @media only screen and (max-width: 1000px) {
+    padding: 6em;
+  }
+  @media only screen and (max-width: 800px) {
     padding: 2em;
+    padding-bottom: 2em;
   }
   &__title {
     margin-bottom: 3em;
@@ -100,28 +115,47 @@ body {
       margin-top: 1em;
     }
   }
-  &.hero {
-    min-height: 90vh;
+
+  &.sect--row {
+    display: flex;
+    flex-direction: row;
+    gap: 2em;
+    @media only screen and (max-width: 800px) {
+      flex-direction: column;
+    }
+  }
+}
+
+.hero {
+  min-height: 90vh;
+
+  position: relative;
+  &__content {
+    inset: 0;
+    padding: 4em;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    h1 {
-      margin-bottom: 0.2em;
-      // font-size: 3em;
-      //   font-family: "Panchang", sans-serif;
-      font-size: 5em;
-      font-family: "Bespoke Serif", serif;
-      @media only screen and (max-width: 600px) {
-        font-size: 2em;
-      }
+    position: absolute;
+    background: #fff;
+    color: #000;
+    &--front {
+      color: #fff;
+      background: #6c3ed0;
+      clip-path: polygon(0 0, 36% 0, 26% 100%, 0 100%);
     }
+    // #6c3ed0
   }
-  &.sect--row {
-    display: flex;
-    flex-direction: row;
+  h1 {
+    margin-bottom: 0.2em;
+    // font-size: 3em;
+    //   font-family: "Panchang", sans-serif;
+
+    font-size: 5em;
+    font-family: "Bespoke Serif", serif;
     @media only screen and (max-width: 600px) {
-      flex-direction: column;
+      font-size: 2em;
     }
   }
 }
@@ -130,6 +164,7 @@ body {
   padding: 1em;
   border-radius: 5px;
   background: #777;
+  border: none;
 }
 
 .flex-1 {
@@ -166,7 +201,10 @@ body {
   //   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   grid-template-columns: 1fr 1fr 1fr;
   grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
-  @media only screen and (max-width: 600px) {
+  @media only screen and (max-width: 1000px) {
+    grid-template-columns: 1fr 1fr;
+  }
+  @media only screen and (max-width: 880px) {
     display: flex;
     flex-direction: column;
   }
@@ -211,12 +249,21 @@ body {
 
 .decorate_text {
   position: relative;
+  display: inline-block;
+  font-family: "Britney", cursive;
   &::before {
     content: "";
     transform: skew(-15deg);
     position: absolute;
+    display: block;
     inset: -10px;
     z-index: -1;
     background: #777;
   }
+}
+
+.about_img {
+  background: #888;
+  aspect-ratio: 4/3;
+  width: 100%;
 }

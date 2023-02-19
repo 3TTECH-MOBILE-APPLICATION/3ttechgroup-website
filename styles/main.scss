@@ -13,8 +13,10 @@ $alt-color: #a2d03e;
 :root {
   --background-color: #555;
   --text-color: #000;
+  --hero-slider-size: 40px;
   --hero-slider-x: 0px;
   --hero-slider-y: 0px;
+  --mouse-opacity: 0;
   --mouse-x: 0px;
   --mouse-y: 0px;
 }
@@ -34,14 +36,15 @@ h2 {
 .mouse_cursor {
   position: absolute;
   --size: 50px;
-  background-color: #0005;
+  background-color: #fff9;
   backdrop-filter: invert(1);
+  opacity: var(--mouse-opacity);
   width: var(--size);
   height: var(--size);
   top: var(--mouse-y);
   left: var(--mouse-x);
   transform: translate(-50%, -50%);
-  transition: 100ms all;
+  transition: 100ms all, 300ms opacity;
   z-index: 9999;
   pointer-events: none;
   border-radius: 50%;
@@ -228,12 +231,14 @@ h2 {
     &--front {
       color: #fff;
       background: $primary-color;
-      clip-path: circle(40px at var(--hero-slider-x) var(--hero-slider-y));
+      clip-path: circle(
+        var(--hero-slider-size) at var(--hero-slider-x) var(--hero-slider-y)
+      );
       @media only screen and (max-width: 800px) {
         clip-path: circle(20px at 0px 0px);
       }
       // clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
-      // transition: 100ms all;
+      transition: 100ms all;
       z-index: 10;
       padding: 0em;
       .btn {

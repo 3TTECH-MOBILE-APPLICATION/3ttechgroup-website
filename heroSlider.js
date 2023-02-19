@@ -1,21 +1,39 @@
-export function setupHeroSlider() {
-  // monitor mouse position in hero
+import { easeOut, interpolate, throttle, THROTTLE_INTERVAL } from "./utils";
+
+const hero = document.querySelector(".hero");
+const heroHeight = hero.clientHeight;
+
+// define the mouse position and element position variables
+let mousePos = { x: 0, y: 0 };
+let elemPos = { x: 0, y: 0 };
+// update the element position using the throttling and interpolation functions
+const updateElemPos = () => {
+  elemPos = interpolate(elemPos, mousePos, easeOut);
   const root = document.documentElement;
+  if (elemPos.y < heroHeight) {
+    root.style.setProperty("--hero-slider-size", "40px");
+  } else {
+    root.style.setProperty("--hero-slider-size", "0px");
+  }
+  // Update the value of the --x variable
+  root.style.setProperty("--hero-slider-x", elemPos.x + "px");
 
+  // Update the value of the --y variable
+  root.style.setProperty("--hero-slider-y", elemPos.y - 100 + "px");
+  // update the element position using the elemPos values
+  // ...
+  requestAnimationFrame(updateElemPos);
+};
+
+// call the throttling function to limit the frequency of the updates
+const throttledUpdateElemPos = throttle(updateElemPos, THROTTLE_INTERVAL);
+
+// start the animation loop
+requestAnimationFrame(throttledUpdateElemPos);
+
+export function setupHeroSlider() {
   const body = document.querySelector("body");
-  const hero = document.querySelector(".hero");
-  const heroSlider = document.querySelector(".hero__content--front");
   body.addEventListener("mousemove", (e) => {
-    const x = e.pageX;
-    const y = e.pageY;
-    // Update the value of the --x variable
-    root.style.setProperty("--hero-slider-x", x + "px");
-
-    // Update the value of the --y variable
-    root.style.setProperty("--hero-slider-y", y + "px");
-    // heroSlider.style.clipPath = "circle(70px at " + x + "px " + y + "px)";
-    // heroSlider.style.clipPath = `polygon(0 0, ${
-    //   (x / heroWidth) * 100 + 8
-    // }% 0, ${(x / heroWidth) * 100 - 1}% 100%, 0 100%)`;
+    mousePos = { x: e.pageX, y: e.pageY };
   });
 }

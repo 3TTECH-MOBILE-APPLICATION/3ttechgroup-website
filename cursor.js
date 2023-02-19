@@ -1,5 +1,7 @@
 import { easeOut, interpolate, throttle, THROTTLE_INTERVAL } from "./utils";
 
+const BODY_PADDING = 45;
+
 const hero = document.querySelector(".hero");
 const heroHeight = hero.clientHeight;
 
@@ -16,13 +18,13 @@ const updateElemPos = () => {
   } else {
     root.style.setProperty("--mouse-opacity", 1);
   }
-  // Update the value of the --x variable
-  root.style.setProperty("--mouse-x", elemPos.x + "px");
+  if (!(elemPos.x > window.innerWidth - BODY_PADDING)) {
+    // Update the value of the --x variable
+    root.style.setProperty("--mouse-x", elemPos.x + "px");
 
-  // Update the value of the --y variable
-  root.style.setProperty("--mouse-y", elemPos.y + "px");
-  // update the element position using the elemPos values
-  // ...
+    // Update the value of the --y variable
+    root.style.setProperty("--mouse-y", elemPos.y + "px");
+  }
   requestAnimationFrame(updateElemPos);
 };
 

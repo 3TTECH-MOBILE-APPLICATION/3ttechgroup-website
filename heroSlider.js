@@ -4,8 +4,8 @@ const hero = document.querySelector(".hero");
 const heroHeight = hero.clientHeight;
 
 // define the mouse position and element position variables
-let mousePos = { x: 0, y: 0 };
-let elemPos = { x: 0, y: 0 };
+let mousePos = { x: 180, y: 0 };
+let elemPos = { x: 180, y: 0 };
 // update the element position using the throttling and interpolation functions
 const updateElemPos = () => {
   elemPos = interpolate(elemPos, mousePos, easeOut);

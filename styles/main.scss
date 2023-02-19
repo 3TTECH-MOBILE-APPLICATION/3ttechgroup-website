@@ -14,7 +14,7 @@ $alt-color: #a2d03e;
   --background-color: #555;
   --text-color: #000;
   --hero-slider-size: 40px;
-  --hero-slider-x: 0px;
+  --hero-slider-x: 80px;
   --hero-slider-y: 0px;
   --mouse-opacity: 0;
   --mouse-x: 0px;
@@ -54,16 +54,16 @@ h2 {
   position: relative;
   display: inline-block;
   font-family: "Kalam", cursive;
-  color: #fff;
-  &::before {
-    content: "";
-    transform: skew(-15deg);
-    position: absolute;
-    display: block;
-    inset: -10px;
-    z-index: -1;
-    background: $primary-color;
-  }
+  color: $primary-color;
+  // &::before {
+  //   content: "";
+  //   transform: skew(-15deg);
+  //   position: absolute;
+  //   display: block;
+  //   inset: -10px;
+  //   z-index: -1;
+  //   background: $primary-color;
+  // }
 }
 
 .text {
@@ -181,8 +181,8 @@ h2 {
   min-height: $hero-height;
   padding: 0;
   position: relative;
+  overflow: hidden;
   @media only screen and (max-width: 800px) {
-    overflow: hidden;
     min-height: 60vh;
   }
   &__text {
@@ -237,7 +237,12 @@ h2 {
       @media only screen and (max-width: 800px) {
         clip-path: circle(20px at 0px 0px);
       }
-      // clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+      // clip-path: polygon(
+      //   0 0,
+      //   var(--hero-slider-x) 0,
+      //   var(--hero-slider-x) 100%,
+      //   0 100%
+      // );
       transition: 100ms all;
       z-index: 10;
       padding: 0em;
@@ -246,20 +251,19 @@ h2 {
         color: $primary-color;
       }
       .decorate_text {
-        color: $primary-color;
-        &::before {
-          content: "";
-          transform: skew(-15deg);
-          position: absolute;
-          display: block;
-          inset: -10px;
-          z-index: -1;
+        color: $alt-color;
+        // &::before {
+        //   content: "";
+        //   transform: skew(-15deg);
+        //   position: absolute;
+        //   display: block;
+        //   inset: -10px;
+        //   z-index: -1;
 
-          background: $alt-color;
-        }
+        //   background: $alt-color;
+        // }
       }
     }
-    // $primary-color
   }
   &__backdrop {
     position: absolute;

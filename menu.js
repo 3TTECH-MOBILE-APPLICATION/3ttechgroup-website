@@ -23,7 +23,7 @@ const monitorScroll = function () {
   const home = document.getElementById("home");
   const about = document.getElementById("about");
   const services = document.getElementById("services");
-  const projects = document.getElementById("projects");
+  // const projects = document.getElementById("projects");
   const contact = document.getElementById("contact");
 
   // Set up an IntersectionObserver with a threshold of 50%
@@ -48,7 +48,7 @@ const monitorScroll = function () {
   observer.observe(home);
   observer.observe(about);
   observer.observe(services);
-  observer.observe(projects);
+  // observer.observe(projects);
   observer.observe(contact);
 };
 

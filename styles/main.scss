@@ -9,6 +9,7 @@
 $hero-height: 90vh;
 $primary-color: #6c3ed0;
 $alt-color: #a2d03e;
+$bg-color: #f8f8f8;
 
 :root {
   --background-color: #555;
@@ -22,12 +23,12 @@ $alt-color: #a2d03e;
 }
 
 body {
-  background: #fefeff;
+  background: $bg-color;
   font-family: "Satoshi", sans-serif;
 }
 
 h2 {
-  font-size: 3em;
+  font-size: 2.5em;
   @media only screen and (max-width: 1000px) {
     font-size: 1.5em;
   }
@@ -80,7 +81,7 @@ h2 {
 }
 
 .header {
-  padding: 1em;
+  padding: 0 1em;
   text-align: center;
   display: flex;
   width: 100%;
@@ -166,8 +167,20 @@ h2 {
       margin-top: 1em;
     }
   }
-
-  &.sect--row {
+  &--rounded {
+    background: #efefef;
+    padding: 2em;
+    margin: 6em;
+    margin-bottom: 0;
+    border-radius: 0.7em;
+  }
+  &--bg-alt {
+    background: #fff;
+  }
+  &--with-pb {
+    padding-bottom: 3em;
+  }
+  &--row {
     display: flex;
     flex-direction: row;
     gap: 2em;
@@ -310,12 +323,20 @@ h2 {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 1em;
+    margin: 0 auto;
+    max-width: 1000px;
     margin-top: 3em;
   }
   &__top {
-    padding: 5em 0;
-    background: #000;
+    padding: 5px;
     border-radius: 5px;
+    background: url("/service1.png");
+    background-size: 50%;
+    height: 10em;
+
+    img {
+      width: 100%;
+    }
   }
   &__content {
     padding: 1em;
@@ -385,4 +406,79 @@ h2 {
   background: #888;
   aspect-ratio: 4/3;
   width: 100%;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+  padding: 2em;
+  margin-top: 3em;
+  background-color: #fff;
+}
+
+.sect_divider {
+  position: relative;
+  margin-top: 2em;
+  &--reverse {
+    transform: rotate(180deg);
+    margin-top: 0;
+  }
+}
+
+.custom-shape-divider-bottom-1677074893 {
+  // position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  transform: rotate(180deg);
+  background: #fff;
+}
+
+.custom-shape-divider-bottom-1677074893 svg {
+  position: relative;
+  display: block;
+  width: calc(100% + 1.3px);
+  height: 108px;
+  transform: rotateX(180deg);
+}
+
+.custom-shape-divider-bottom-1677074893 .shape-fill {
+  fill: $bg-color;
+}
+
+.carousel {
+  display: flex;
+  gap: 1em;
+  padding: 3em;
+  overflow-x: hidden;
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    animation: slideOut 15s infinite forwards linear;
+
+    &--reverse {
+      animation: slideOut 10s infinite forwards reverse linear;
+    }
+  }
+  &__item {
+    border: 1px solid #000;
+    background: #000;
+    padding: 2em 5em;
+  }
+  &:hover &__inner {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes slideOut {
+  100% {
+    transform: translateX(-80%);
+    /* transform: translateX(-422%); */
+  }
 }

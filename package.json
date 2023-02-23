@@ -12,5 +12,8 @@
     "sass": "^1.58.2",
     "vite": "^4.1.0"
   },
-  "dependencies": {}
+  "dependencies": {
+    "aos": "^2.3.4",
+    "vanilla-tilt": "^1.8.0"
+  }
 }

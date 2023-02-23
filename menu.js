@@ -7,6 +7,19 @@ const activateMenuItem = function (item) {
   });
   item.classList.add("header__nav_item--active");
 };
+
+const navItemsPositions = {
+  home: 0,
+  about: -20,
+  services: -60,
+  // projects: 0,
+  contact: -85,
+};
+const moveMenuNav = function (item) {
+  headerNav.style.transform = `translateY(${
+    navItemsPositions[item.dataset.target]
+  }%)`;
+};
 const handleMenuItemClick = function () {
   headerNavItems.forEach((item) => {
     item.addEventListener("click", () => {
@@ -30,7 +43,6 @@ const monitorScroll = function () {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        console.log(entry.intersectionRatio);
         if (entry.intersectionRatio >= 0.25) {
           // The section is at least 50% visible in the viewport
           console.log(`You have scrolled to section ${entry.target.id}`);
@@ -38,6 +50,7 @@ const monitorScroll = function () {
             `[data-target=${entry.target.id}]`
           );
           activateMenuItem(item);
+          moveMenuNav(item);
         }
       });
     },

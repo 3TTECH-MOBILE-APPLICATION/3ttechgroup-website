@@ -14,6 +14,16 @@ export const throttle = (func, delay) => {
   };
 };
 
+export const debounce = (func, delay) => {
+  let timer;
+  return function () {
+    const context = this;
+    const args = arguments;
+    clearTimeout(timer);
+    timer = setTimeout(() => func.apply(context, args), delay);
+  };
+};
+
 // interpolate the element position between the current and target position
 export const interpolate = (current, target, easing) => {
   const dx = target.x - current.x;

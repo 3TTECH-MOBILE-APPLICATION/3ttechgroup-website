@@ -1,3 +1,5 @@
+import { debounce } from "./utils";
+
 const headerNav = document.querySelector(".header__nav");
 const headerNavItems = document.querySelectorAll(".header__nav_item");
 
@@ -50,7 +52,7 @@ const monitorScroll = function () {
             `[data-target=${entry.target.id}]`
           );
           activateMenuItem(item);
-          moveMenuNav(item);
+          debounce(moveMenuNav(item), 200000);
         }
       });
     },

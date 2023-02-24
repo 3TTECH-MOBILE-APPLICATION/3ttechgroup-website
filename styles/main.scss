@@ -81,6 +81,9 @@ ul {
 }
 
 .max_w {
+  &--md {
+    max-width: 400px;
+  }
   &--lg {
     max-width: 720px;
   }

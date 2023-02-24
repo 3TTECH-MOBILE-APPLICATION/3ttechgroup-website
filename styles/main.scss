@@ -509,3 +509,12 @@ ul {
     transform: translateX(-104.3%);
   }
 }
+
+.no-overflow {
+  overflow: hidden;
+  width: 100%;
+}
+
+#about {
+  background: rgba($primary-color, 0.3);
+}

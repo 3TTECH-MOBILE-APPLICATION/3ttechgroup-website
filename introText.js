@@ -51,6 +51,7 @@ const split = () => {
     IO(item, { threshold: 0.8 }).then(() => {
       const elem = item.querySelectorAll(".word");
       gsap.to(elem, {
+        delay: 1.4,
         yPercent: 0,
         opacity: 1,
         rotateX: 0,
@@ -76,6 +77,7 @@ const split = () => {
     }).then(() => {
       const elem = item.querySelectorAll(".char");
       gsap.to(elem, {
+        delay: 1,
         opacity: 1,
         yPercent: 0,
         stagger: elem.length > 100 ? 0.01 : 0.02,

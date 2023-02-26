@@ -38,3 +38,16 @@ export const easeOut = (x) => {
   //      return 1 - Math.cos((x * Math.PI) / 2);
   return (x * Math.PI) / 2;
 };
+
+export const IO = (item, options) => {
+  return new Promise((resolve) => {
+    const observer = new window.IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          resolve();
+        }
+      });
+    }, options);
+    observer.observe(item);
+  });
+};

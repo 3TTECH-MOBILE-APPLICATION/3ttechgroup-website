@@ -6,6 +6,7 @@ import "aos/dist/aos.css";
 import VanillaTilt from "vanilla-tilt";
 import { setupCursor } from "./cursor.js";
 import { setupHeroSlider } from "./heroSlider.js";
+import { setupIntroText } from "./introText.js";
 import { setupMenu } from "./menu.js";
 import { setupSmoothScroll } from "./smoothScroll.js";
 
@@ -13,10 +14,11 @@ setupMenu();
 setupHeroSlider();
 setupSmoothScroll();
 setupCursor();
+setupIntroText();
 Aos.init();
 VanillaTilt.init(document.querySelectorAll(".card"), {
-  //   max: 25,
-  speed: 400,
+  // max: 25,
+  // speed: 400,
   glare: true,
   scale: 1.05,
   "max-glare": 0.9,

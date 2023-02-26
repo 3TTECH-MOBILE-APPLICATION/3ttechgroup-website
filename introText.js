@@ -94,15 +94,11 @@ const split = () => {
     const timeline = gsap.timeline();
     gsap.set(paths, {
       ease: "easeOut",
-      scale: 0.7,
       drawSVG: "0% 0%",
       autoAlpha: 0,
       clipPath: true,
       fill: "transparent",
     });
-    //   IO(item, {
-    //     threshold: 1,
-    //   }).then(() => {
     timeline
       .to(paths, {
         duration: 2,
@@ -110,9 +106,6 @@ const split = () => {
         ease: "easeOut",
         drawSVG: "0% 100%",
         stroke: (i) => fills[i],
-        // fill: (i) => fills[i],
-        //   rotate: 360,
-        scale: 1,
       })
       .to(paths, {
         duration: 2,

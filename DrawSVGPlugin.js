@@ -1,15 +1,3 @@
-/*!
- * DrawSVGPlugin 3.11.4
- * https://greensock.com
- *
- * @license Copyright 2022, GreenSock. All rights reserved.
- * *** DO NOT DEPLOY THIS FILE ***
- * This is a trial version that only works locally and on domains like codepen.io and codesandbox.io.
- * Loading it on an unauthorized domain violates the license and will cause a redirect.
- * Get the unrestricted file by joining Club GreenSock at https://greensock.com/club
- * @author: Jack Doyle, jack@greensock.com
- */
-
 let e,
   t,
   n,
@@ -740,40 +728,6 @@ let e,
                 (window._gsapWarned = 1))));
       },
       s = i.length;
-    for (setTimeout(r, 50); --s > -1; ) if (-1 !== e.indexOf(i[s])) return !0;
-    return (
-      n ||
-      !setTimeout(function () {
-        t &&
-          (window.location.href =
-            m(104, 116, 116, 112, 115, 58, 47, 47) +
-            k +
-            m(
-              47,
-              114,
-              101,
-              113,
-              117,
-              105,
-              114,
-              101,
-              115,
-              45,
-              109,
-              101,
-              109,
-              98,
-              101,
-              114,
-              115,
-              104,
-              105,
-              112,
-              47
-            ) +
-            "?plugin=DrawSVGPlugin&source=trial");
-      }, 3e3)
-    );
   })("undefined" != typeof window ? window.location.host : ""),
   b = (e) => {
     if (!(e = t(e)[0])) return 0;

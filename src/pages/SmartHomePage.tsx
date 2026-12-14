@@ -31,15 +31,10 @@ export default function SmartHomePage() {
               ["Compatibility review", "Check exact model, revision and firmware evidence."],
               ["Local onboarding", "Use verified identities and scoped policy."],
               ["Monitor", "Show clear local, cached, stale and unavailable states."],
-            ].map(([title, description], index) => (
-              <li key={title} className="flex gap-5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-brand-100 bg-brand-50 font-semibold text-brand-700">
-                  {index + 1}
-                </span>
-                <div>
-                  <h3 className="font-semibold">{title}</h3>
-                  <p className="mt-2 leading-7 text-muted">{description}</p>
-                </div>
+            ].map(([title, description]) => (
+              <li key={title}>
+                <h3 className="font-semibold">{title}</h3>
+                <p className="mt-2 leading-7 text-muted">{description}</p>
               </li>
             ))}
           </ol>

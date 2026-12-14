@@ -13,7 +13,7 @@ export default function GatewayPage() {
       >
         <a
           href="mailto:support@3ttechgroup.com?subject=Gateway%20technical%20review"
-          className="inline-flex rounded-md bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700"
+          className="inline-flex bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700"
         >
           Request a technical review
         </a>

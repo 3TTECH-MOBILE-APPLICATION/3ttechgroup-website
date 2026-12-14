@@ -44,13 +44,13 @@ export default function HomePage() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 to="/solutions/smart-home"
-                className="inline-flex items-center justify-center rounded-md bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700"
+                className="inline-flex items-center justify-center bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700"
               >
                 Explore smart home
               </Link>
               <Link
                 to="/products/gateway"
-                className="inline-flex items-center justify-center rounded-md border border-line bg-white px-5 py-3 font-semibold text-ink hover:bg-warm"
+                className="inline-flex items-center justify-center border border-line bg-white px-5 py-3 font-semibold text-ink hover:bg-warm"
               >
                 View gateway development
               </Link>

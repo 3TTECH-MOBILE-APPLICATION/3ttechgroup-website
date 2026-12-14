@@ -18,22 +18,21 @@ export default function Header() {
         <Link
           to="/"
           onClick={closeMenu}
-          className="flex items-center gap-3"
+          className="flex items-center"
           aria-label="3TTechGroup home"
         >
           <img
             src="/logo2.png"
-            alt=""
-            width="44"
-            height="44"
-            className="h-11 w-11 object-contain"
+            alt="3TTechGroup"
+            width="456"
+            height="123"
+            className="h-10 w-auto object-contain"
           />
-          <span className="text-lg font-semibold">3TTechGroup</span>
         </Link>
 
         <button
           type="button"
-          className="rounded-md border border-line bg-white px-3 py-2 text-sm font-semibold sm:hidden"
+          className="border border-line bg-white px-3 py-2 text-sm font-semibold sm:hidden"
           aria-expanded={isOpen}
           aria-controls="primary-navigation"
           onClick={() => setIsOpen((open) => !open)}
@@ -53,7 +52,7 @@ export default function Header() {
                   to={item.to}
                   onClick={closeMenu}
                   className={({ isActive }) =>
-                    `block rounded-md px-3 py-2 text-sm font-semibold ${
+                    `block px-3 py-2 text-sm font-semibold ${
                       isActive
                         ? "bg-brand-50 text-brand-700"
                         : "text-muted hover:text-ink"

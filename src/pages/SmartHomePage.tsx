@@ -13,7 +13,7 @@ export default function SmartHomePage() {
       >
         <a
           href="mailto:support@3ttechgroup.com?subject=Smart%20home%20pilot%20enquiry"
-          className="inline-flex rounded-md bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700"
+          className="inline-flex bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700"
         >
           Request a pilot discussion
         </a>
@@ -34,7 +34,7 @@ export default function SmartHomePage() {
               ["Monitor", "Show clear local, cached, stale and unavailable states."],
             ].map(([title, description], index) => (
               <li key={title} className="flex gap-5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 font-semibold text-brand-700">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-brand-100 bg-brand-50 font-semibold text-brand-700">
                   {index + 1}
                 </span>
                 <div>

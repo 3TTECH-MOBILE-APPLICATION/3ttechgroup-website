@@ -14,7 +14,7 @@ export default function StatusBadge({
 
   return (
     <span
-      className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] ${toneClasses}`}
+      className={`inline-flex border px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] ${toneClasses}`}
     >
       {label}
     </span>

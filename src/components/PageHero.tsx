@@ -3,7 +3,7 @@ import Container from "./Container";
 import StatusBadge from "./StatusBadge";
 
 type PageHeroProps = {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
   status?: string;
@@ -22,10 +22,14 @@ export default function PageHero({
       <Container className="py-16 sm:py-24">
         <div className="max-w-4xl">
           {status ? <StatusBadge label={status} /> : null}
-          <p className="mt-8 text-sm font-semibold uppercase tracking-[0.16em] text-brand-600">
-            {eyebrow}
-          </p>
-          <h1 className="mt-5 text-4xl font-semibold leading-tight sm:text-6xl">
+          {eyebrow ? (
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-600">
+              {eyebrow}
+            </p>
+          ) : null}
+          <h1
+            className={`${eyebrow ? "mt-5" : ""} text-5xl font-semibold leading-[1.05] sm:text-7xl`}
+          >
             {title}
           </h1>
           <p className="mt-7 max-w-3xl text-xl leading-8 text-muted">

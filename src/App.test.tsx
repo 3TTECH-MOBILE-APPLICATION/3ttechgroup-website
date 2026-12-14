@@ -89,6 +89,9 @@ describe("3TTechGroup routes", () => {
     expect(solutionsButton.querySelector('[aria-hidden="true"]')).toHaveClass(
       "rotate-45",
     );
+    expect(document.getElementById("menu-Solutions")).toHaveClass(
+      "grid-rows-[1fr]",
+    );
 
     await user.pointer({ keys: "[MouseLeft]", target: document.body });
 

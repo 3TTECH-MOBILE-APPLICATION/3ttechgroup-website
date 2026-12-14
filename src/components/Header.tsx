@@ -116,26 +116,39 @@ export default function Header() {
                 </button>
                 <div
                   id={`menu-${item.label}`}
-                  className={`${openMenu === item.label ? "block" : "hidden"} border-l border-line px-3 py-2 sm:absolute sm:left-0 sm:top-full sm:w-96 sm:border sm:border-line sm:bg-white sm:p-4`}
+                  aria-hidden={openMenu !== item.label}
+                  className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                    openMenu === item.label
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  } sm:absolute sm:left-0 sm:top-full sm:w-96 ${
+                    openMenu === item.label
+                      ? "sm:translate-y-0"
+                      : "sm:-translate-y-2"
+                  }`}
                 >
-                  <NavLink
-                    to={item.to}
-                    onClick={closeMenu}
-                    className="block border-b border-line py-3 text-sm font-semibold text-ink sm:col-span-2"
-                  >
-                    Overview
-                  </NavLink>
-                  <div className="sm:grid sm:grid-cols-2">
-                    {item.items.map((child) => (
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="border-l border-line px-3 py-2 sm:border sm:border-line sm:bg-white sm:p-4">
                       <NavLink
-                        key={child.to}
-                        to={child.to}
+                        to={item.to}
                         onClick={closeMenu}
-                        className="block py-3 text-sm text-muted hover:text-ink"
+                        className="block border-b border-line py-3 text-sm font-semibold text-ink sm:col-span-2"
                       >
-                        {child.label}
+                        Overview
                       </NavLink>
-                    ))}
+                      <div className="sm:grid sm:grid-cols-2">
+                        {item.items.map((child) => (
+                          <NavLink
+                            key={child.to}
+                            to={child.to}
+                            onClick={closeMenu}
+                            className="block py-3 text-sm text-muted hover:text-ink"
+                          >
+                            {child.label}
+                          </NavLink>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </li>

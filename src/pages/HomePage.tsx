@@ -52,10 +52,7 @@ export default function HomePage() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted">
-              Universal gateway concept
-            </p>
-            <div className="mt-8 grid gap-4">
+            <div className="grid gap-4">
               {["Local devices", "Gateway", "Optional cloud"].map(
                 (label, index) => (
                   <div

@@ -6,7 +6,6 @@ export default function GatewayPage() {
   return (
     <>
       <PageHero
-        eyebrow="Universal gateway"
         title="A modular edge platform under development"
         description="The gateway is the proposed shared edge platform for local device identity, policy and monitoring. This page presents a development concept only."
         status="In development"
@@ -23,7 +22,6 @@ export default function GatewayPage() {
         <Container className="grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
           <div>
             <SectionHeading
-              eyebrow="Concept visual"
               title="Gateway architecture"
               description="The following visual is an original concept diagram, not a photograph or commercial product representation."
             />
@@ -61,7 +59,6 @@ export default function GatewayPage() {
       <section className="border-b border-line">
         <Container className="py-16 sm:py-20">
           <SectionHeading
-            eyebrow="Development status"
             title="No product claims without evidence"
             description="The gateway page does not present a commercial availability date, price, stock level or qualification result."
           />

@@ -2,6 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-ink: 23 23 26;
+  --color-muted: 94 96 104;
+  --color-brand-50: 255 240 252;
+  --color-brand-100: 248 215 243;
+  --color-brand-500: 192 38 211;
+  --color-brand-600: 162 28 175;
+  --color-brand-700: 134 25 138;
+  --color-warm: 248 249 250;
+  --color-line: 216 220 225;
+  --color-focus: 192 38 211;
+
+  --font-sans: Inter, Arial, sans-serif;
+  --content-max: 80rem;
+  --spacing-page-x: 1.25rem;
+  --spacing-page-x-lg: 2rem;
+  --spacing-section-y: 4rem;
+  --spacing-section-y-lg: 5rem;
+  --radius-control: 0;
+  --radius-card: 0;
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -12,8 +37,20 @@
   }
 
   a,
-  button {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+  button,
+  input,
+  textarea,
+  select {
+    @apply focus-visible:outline-none;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: var(--focus-ring-width) solid rgb(var(--color-focus));
+    outline-offset: var(--focus-ring-offset);
   }
 
   h1,
@@ -24,5 +61,20 @@
 
   p {
     @apply text-pretty;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

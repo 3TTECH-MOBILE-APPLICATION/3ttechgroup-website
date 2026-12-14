@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import ButtonLink from "../components/ButtonLink";
 import Container from "../components/Container";
 import StatusBadge from "../components/StatusBadge";
 
@@ -38,18 +39,15 @@ export default function HomePage() {
               compatible devices across homes, businesses and infrastructure.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link
-                to="/solutions/smart-home"
-                className="inline-flex items-center justify-center bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700"
-              >
+              <ButtonLink to="/solutions/smart-home">
                 Explore smart home
-              </Link>
-              <Link
+              </ButtonLink>
+              <ButtonLink
                 to="/products/gateway"
-                className="inline-flex items-center justify-center border border-line bg-white px-5 py-3 font-semibold text-ink hover:bg-warm"
+                variant="secondary"
               >
                 View gateway development
-              </Link>
+              </ButtonLink>
             </div>
           </div>
 

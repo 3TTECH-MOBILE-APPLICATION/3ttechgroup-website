@@ -1,5 +1,6 @@
 import PageHero from "../components/PageHero";
 import Container from "../components/Container";
+import EditorialSplit from "../components/EditorialSplit";
 import SectionHeading from "../components/SectionHeading";
 
 export default function SmartHomePage() {
@@ -18,26 +19,35 @@ export default function SmartHomePage() {
       </PageHero>
 
       <section className="border-b border-line bg-white">
-        <Container className="grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
-          <SectionHeading
-            title="Discover, connect, monitor and manage"
-            description="The proposed workflow begins with a survey and explicit device compatibility review. It is not a promise that every model, revision or firmware will work."
+        <Container className="py-section-y sm:py-section-y-lg">
+          <EditorialSplit
+            align="start"
+            primary={
+              <SectionHeading
+                title="Discover, connect, monitor and manage"
+                description="The proposed workflow begins with a survey and explicit device compatibility review. It is not a promise that every model, revision or firmware will work."
+              />
+            }
+            secondary={
+              <ol className="grid gap-4 sm:grid-cols-2">
+                {[
+                  ["Survey", "Assess coverage, power, network and the customer's intended workflow."],
+                  ["Compatibility review", "Check exact model, revision and firmware evidence."],
+                  ["Local onboarding", "Use verified identities and scoped policy."],
+                  ["Monitor", "Show clear local, cached, stale and unavailable states."],
+                ].map(([title, description]) => (
+                  <li key={title} className="border border-line bg-warm p-6">
+                    <h3 className="text-2xl font-semibold leading-tight">
+                      {title}
+                    </h3>
+                    <p className="mt-4 text-base leading-7 text-muted">
+                      {description}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            }
           />
-          <ol className="grid gap-4 sm:grid-cols-2">
-            {[
-              ["Survey", "Assess coverage, power, network and the customer's intended workflow."],
-              ["Compatibility review", "Check exact model, revision and firmware evidence."],
-              ["Local onboarding", "Use verified identities and scoped policy."],
-              ["Monitor", "Show clear local, cached, stale and unavailable states."],
-            ].map(([title, description]) => (
-              <li key={title} className="border border-line bg-warm p-6">
-                <h3 className="text-2xl font-semibold leading-tight">{title}</h3>
-                <p className="mt-4 text-base leading-7 text-muted">
-                  {description}
-                </p>
-              </li>
-            ))}
-          </ol>
         </Container>
       </section>
 

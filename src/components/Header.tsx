@@ -1,18 +1,64 @@
-import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { navigation } from "../data/site";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const location = useLocation();
 
   const closeMenu = () => {
     setIsOpen(false);
     setOpenMenu(null);
   };
 
+  useEffect(() => {
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
+        setOpenMenu(null);
+        setIsOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenMenu(null);
+        setIsOpen(false);
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth >= 640) {
+        setIsOpen(false);
+        setOpenMenu(null);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  useEffect(() => {
+    setOpenMenu(null);
+    setIsOpen(false);
+  }, [location.pathname]);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-warm/95 backdrop-blur">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-50 border-b border-line bg-warm/95 backdrop-blur"
+    >
       <div className="mx-auto flex h-20 max-w-content items-center justify-between px-5 sm:px-8">
         <Link
           to="/"
@@ -59,7 +105,12 @@ export default function Header() {
                   }
                 >
                   {item.label}
-                  <span aria-hidden="true" className="ml-2 text-xs">
+                  <span
+                    aria-hidden="true"
+                    className={`ml-2 inline-block text-xl leading-none transition-transform duration-200 ${
+                      openMenu === item.label ? "rotate-45" : "rotate-0"
+                    }`}
+                  >
                     +
                   </span>
                 </button>

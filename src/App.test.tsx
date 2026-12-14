@@ -75,4 +75,23 @@ describe("3TTechGroup routes", () => {
       screen.getByRole("button", { name: "Added to fixture basket" }),
     ).toBeDisabled();
   });
+
+  it("animates and closes an inactive mega menu", async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    const solutionsButton = screen.getByRole("button", {
+      name: /Solutions/,
+    });
+    await user.click(solutionsButton);
+
+    expect(solutionsButton).toHaveAttribute("aria-expanded", "true");
+    expect(solutionsButton.querySelector('[aria-hidden="true"]')).toHaveClass(
+      "rotate-45",
+    );
+
+    await user.pointer({ keys: "[MouseLeft]", target: document.body });
+
+    expect(solutionsButton).toHaveAttribute("aria-expanded", "false");
+  });
 });

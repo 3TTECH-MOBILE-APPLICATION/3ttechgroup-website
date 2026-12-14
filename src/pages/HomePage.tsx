@@ -57,7 +57,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="border border-line bg-warm p-6">
+          <div>
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted">
               Universal gateway concept
             </p>

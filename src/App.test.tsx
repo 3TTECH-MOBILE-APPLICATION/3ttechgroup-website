@@ -43,4 +43,36 @@ describe("3TTechGroup routes", () => {
     expect(screen.getByText("In development")).toBeInTheDocument();
     expect(screen.getByText("Not available for purchase.")).toBeInTheDocument();
   });
+
+  it("returns a safe fixture compatibility result", async () => {
+    const user = userEvent.setup();
+    renderApp("/compatibility");
+
+    await user.type(screen.getByLabelText("Model"), "Fixture model");
+    await user.type(screen.getByLabelText("Hardware revision"), "Rev 1");
+    await user.type(screen.getByLabelText("Firmware"), "1.0");
+    await user.click(
+      screen.getByRole("button", { name: "Check fixture compatibility" }),
+    );
+
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: "Fixture result: unknown",
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it("adds a fixture product to the basket", async () => {
+    const user = userEvent.setup();
+    renderApp("/shop/product/universal-gateway");
+
+    await user.click(
+      screen.getByRole("button", { name: "Add fixture to basket" }),
+    );
+
+    expect(
+      screen.getByRole("button", { name: "Added to fixture basket" }),
+    ).toBeDisabled();
+  });
 });

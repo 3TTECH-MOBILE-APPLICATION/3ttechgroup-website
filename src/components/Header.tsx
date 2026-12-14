@@ -1,16 +1,15 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-
-const navigation = [
-  { label: "Home", to: "/" },
-  { label: "Smart home", to: "/solutions/smart-home" },
-  { label: "Gateway", to: "/products/gateway" },
-];
+import { navigation } from "../data/site";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
 
-  const closeMenu = () => setIsOpen(false);
+  const closeMenu = () => {
+    setIsOpen(false);
+    setOpenMenu(null);
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-warm/95 backdrop-blur">
@@ -45,24 +44,69 @@ export default function Header() {
           aria-label="Primary navigation"
           className={`${isOpen ? "block" : "hidden"} absolute inset-x-0 top-20 border-b border-line bg-warm px-5 py-5 sm:static sm:block sm:border-0 sm:bg-transparent sm:p-0`}
         >
-          <ul className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-7">
+          <ul className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-5">
             {navigation.map((item) => (
-              <li key={item.to}>
-                <NavLink
-                  to={item.to}
-                  onClick={closeMenu}
-                  className={({ isActive }) =>
-                    `block px-3 py-2 text-sm font-semibold ${
-                      isActive
-                        ? "border-b-2 border-ink text-ink"
-                        : "text-muted hover:text-ink"
-                    }`
+              <li key={item.to} className="relative">
+                <button
+                  type="button"
+                  className="flex w-full items-center justify-between px-3 py-2 text-left text-sm font-semibold text-muted hover:text-ink sm:w-auto"
+                  aria-expanded={openMenu === item.label}
+                  aria-controls={`menu-${item.label}`}
+                  onClick={() =>
+                    setOpenMenu((current) =>
+                      current === item.label ? null : item.label,
+                    )
                   }
                 >
                   {item.label}
-                </NavLink>
+                  <span aria-hidden="true" className="ml-2 text-xs">
+                    +
+                  </span>
+                </button>
+                <div
+                  id={`menu-${item.label}`}
+                  className={`${openMenu === item.label ? "block" : "hidden"} border-l border-line px-3 py-2 sm:absolute sm:left-0 sm:top-full sm:w-96 sm:border sm:border-line sm:bg-white sm:p-4`}
+                >
+                  <NavLink
+                    to={item.to}
+                    onClick={closeMenu}
+                    className="block border-b border-line py-3 text-sm font-semibold text-ink sm:col-span-2"
+                  >
+                    Overview
+                  </NavLink>
+                  <div className="sm:grid sm:grid-cols-2">
+                    {item.items.map((child) => (
+                      <NavLink
+                        key={child.to}
+                        to={child.to}
+                        onClick={closeMenu}
+                        className="block py-3 text-sm text-muted hover:text-ink"
+                      >
+                        {child.label}
+                      </NavLink>
+                    ))}
+                  </div>
+                </div>
               </li>
             ))}
+            <li>
+              <NavLink
+                to="/about"
+                onClick={closeMenu}
+                className="block px-3 py-2 text-sm font-semibold text-muted hover:text-ink"
+              >
+                Company
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/contact"
+                onClick={closeMenu}
+                className="block px-3 py-2 text-sm font-semibold text-muted hover:text-ink"
+              >
+                Contact
+              </NavLink>
+            </li>
           </ul>
         </nav>
       </div>

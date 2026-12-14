@@ -1,4 +1,27 @@
 # Incremental delivery roadmap
+
+## Owner-approved design-first override
+Public website and marketplace frontend work proceeds in meaningful batches
+without intermediate owner approval for minor visual changes. The current
+priority is a complete, navigable and professionally designed frontend.
+
+During this phase:
+- retain basic build, TypeScript, lint and essential accessibility practices;
+- perform basic desktop/mobile smoke checks and critical interaction checks;
+- preserve existing working tests;
+- defer exhaustive screenshot matrices, repeated Lighthouse reports and
+  comprehensive acceptance documentation until the design is substantially
+  complete.
+
+Fixture-only marketplace pages may be developed alongside the public website.
+Live purchases, real stock reservations, payment processing and sales of
+unqualified hardware remain disabled. Backend commerce, payment security,
+transactional inventory and regulatory acceptance retain their original gates.
+
+The complete frontend is reviewed as one design phase. Final responsive,
+accessibility, browser-regression, performance, SEO, security, content and
+production-build verification follows.
+
 | Increment | Deliverable | Gate |
 |---|---|---|
 | 0 | Repository and reference audit, sitemap, ADR proposals | Owner approves scope and stack |

@@ -6,7 +6,7 @@ type PageHeroProps = {
   eyebrow: string;
   title: string;
   description: string;
-  status: string;
+  status?: string;
   children?: ReactNode;
 };
 
@@ -21,7 +21,7 @@ export default function PageHero({
     <section className="border-b border-line bg-white">
       <Container className="py-16 sm:py-24">
         <div className="max-w-4xl">
-          <StatusBadge label={status} />
+          {status ? <StatusBadge label={status} /> : null}
           <p className="mt-8 text-sm font-semibold uppercase tracking-[0.16em] text-brand-600">
             {eyebrow}
           </p>

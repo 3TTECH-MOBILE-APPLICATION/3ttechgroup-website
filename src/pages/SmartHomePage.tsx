@@ -9,7 +9,6 @@ export default function SmartHomePage() {
         eyebrow="Smart home"
         title="A practical, local-first residential workflow"
         description="A proposed residential pilot that brings cameras, sensors and alarms into one managed workflow without claiming that every device or configuration is qualified."
-        status="Residential pilot planned"
       >
         <a
           href="mailto:support@3ttechgroup.com?subject=Smart%20home%20pilot%20enquiry"

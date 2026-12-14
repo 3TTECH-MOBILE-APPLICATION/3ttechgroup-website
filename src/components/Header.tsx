@@ -54,7 +54,7 @@ export default function Header() {
                   className={({ isActive }) =>
                     `block px-3 py-2 text-sm font-semibold ${
                       isActive
-                        ? "bg-brand-50 text-brand-700"
+                        ? "border-b-2 border-ink text-ink"
                         : "text-muted hover:text-ink"
                     }`
                   }

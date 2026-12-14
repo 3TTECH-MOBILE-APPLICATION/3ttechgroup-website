@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import Container from "../components/Container";
-import SectionHeading from "../components/SectionHeading";
 import StatusBadge from "../components/StatusBadge";
 
 const solutions = [
@@ -9,21 +8,18 @@ const solutions = [
     description:
       "A local-first residential workflow for cameras, sensors and alarms.",
     to: "/solutions/smart-home",
-    status: "Residential pilot planned",
   },
   {
     title: "Smart school",
     description:
       "Access, attendance and environmental monitoring with safeguarding constraints.",
     to: "/solutions/smart-home",
-    status: "Enquiry-led",
   },
   {
     title: "Commercial",
     description:
       "Multi-site security, access, energy and environmental monitoring.",
     to: "/solutions/smart-home",
-    status: "Enquiry-led",
   },
 ];
 
@@ -92,19 +88,14 @@ export default function HomePage() {
 
       <section>
         <Container className="py-16 sm:py-20">
-          <SectionHeading
-            title="One platform, shaped around the job"
-            description="The gateway is the shared edge platform. Industry workflows and hardware requirements remain separate, and no single configuration is assumed to suit every deployment."
-          />
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3">
             {solutions.map((solution) => (
               <Link
                 key={solution.title}
                 to={solution.to}
-                className="border border-line bg-white p-6 hover:bg-brand-50 sm:p-8"
+                className="border border-line bg-white p-6 hover:border-ink sm:p-8"
               >
-                <StatusBadge label={solution.status} tone="neutral" />
-                <h3 className="mt-6 text-2xl font-semibold">
+                <h3 className="text-2xl font-semibold">
                   {solution.title}
                 </h3>
                 <p className="mt-4 leading-7 text-muted">
@@ -119,33 +110,9 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="border-b border-line bg-white">
-        <Container className="grid gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:items-start">
-          <SectionHeading
-            eyebrow="Local-first technology"
-            title="Local operation remains the authority"
-            description="The proposed platform keeps local ownership, commands and policy at the gateway. Cloud services are optional and must not weaken local operation."
-          />
-          <div className="border-l-2 border-brand-500 pl-6">
-            <h3 className="text-xl font-semibold">What this means</h3>
-            <ul className="mt-5 space-y-4 text-muted">
-              <li>Local device registry and identity remain independent.</li>
-              <li>Network medium, power and application protocols are separate concerns.</li>
-              <li>Remote commands and updates require explicit approval and gates.</li>
-              <li>Offline UI must distinguish cached, stale and unavailable data.</li>
-            </ul>
-          </div>
-        </Container>
-      </section>
-
       <section>
         <Container className="py-16 sm:py-20">
-          <SectionHeading
-            eyebrow="3TTechGroup services"
-            title="Existing engineering capability remains available"
-            description="The connected-infrastructure platform builds on 3TTechGroup's established software, product and network engineering work."
-          />
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
+          <div className="grid gap-8 md:grid-cols-3">
             {[
               ["Software engineering", "Custom applications, cloud and mobile delivery."],
               ["Product management", "Discovery, planning and delivery support."],

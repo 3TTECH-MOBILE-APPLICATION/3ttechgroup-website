@@ -90,19 +90,18 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="border-b border-line">
+      <section>
         <Container className="py-16 sm:py-20">
           <SectionHeading
-            eyebrow="Solutions"
             title="One platform, shaped around the job"
             description="The gateway is the shared edge platform. Industry workflows and hardware requirements remain separate, and no single configuration is assumed to suit every deployment."
           />
-          <div className="mt-12 grid gap-px border border-line bg-line md:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
             {solutions.map((solution) => (
               <Link
                 key={solution.title}
                 to={solution.to}
-                className="bg-white p-6 hover:bg-brand-50 sm:p-8"
+                className="border border-line bg-white p-6 hover:bg-brand-50 sm:p-8"
               >
                 <StatusBadge label={solution.status} tone="neutral" />
                 <h3 className="mt-6 text-2xl font-semibold">
@@ -139,7 +138,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="border-b border-line">
+      <section>
         <Container className="py-16 sm:py-20">
           <SectionHeading
             eyebrow="3TTechGroup services"

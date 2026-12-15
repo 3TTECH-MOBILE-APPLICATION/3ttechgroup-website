@@ -4,6 +4,7 @@ import PageHero from "./components/PageHero";
 import { BasketProvider } from "./context/BasketContext";
 import BasketPage from "./pages/BasketPage";
 import CheckoutPage from "./pages/CheckoutPage";
+import CompanyPage from "./pages/CompanyPage";
 import CompatibilityPage from "./pages/CompatibilityPage";
 import ConfiguratorPage from "./pages/ConfiguratorPage";
 import ContactPage from "./pages/ContactPage";
@@ -12,7 +13,7 @@ import GenericPage from "./pages/GenericPage";
 import HomePage from "./pages/HomePage";
 import MarketplacePage from "./pages/MarketplacePage";
 import ProductDetailPage from "./pages/ProductDetailPage";
-import SmartHomePage from "./pages/SmartHomePage";
+import SoftwarePage from "./pages/SoftwarePage";
 import SolutionPage from "./pages/SolutionPage";
 import SolutionsOverviewPage from "./pages/SolutionsOverviewPage";
 
@@ -23,12 +24,11 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="/solutions" element={<SolutionsOverviewPage />} />
-          <Route path="/solutions/smart-home" element={<SmartHomePage />} />
           <Route path="/solutions/:slug" element={<SolutionPage />} />
           <Route path="/products/gateway" element={<GatewayPage />} />
           <Route
             path="/products/software"
-            element={<GenericPage routeKey="software" />}
+            element={<SoftwarePage />}
           />
           <Route
             path="/technology"
@@ -64,18 +64,9 @@ export default function App() {
             path="/downloads"
             element={<GenericPage routeKey="downloads" />}
           />
-          <Route
-            path="/about"
-            element={<GenericPage routeKey="about" />}
-          />
-          <Route
-            path="/companies"
-            element={<GenericPage routeKey="companies" />}
-          />
-          <Route
-            path="/services"
-            element={<GenericPage routeKey="services" />}
-          />
+          <Route path="/about" element={<CompanyPage />} />
+          <Route path="/companies" element={<CompanyPage />} />
+          <Route path="/services" element={<CompanyPage showServices />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/account/:page" element={<GenericPage />} />
           <Route

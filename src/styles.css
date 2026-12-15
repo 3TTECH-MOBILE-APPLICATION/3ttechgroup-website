@@ -3,21 +3,21 @@
 @tailwind utilities;
 
 :root {
-  --color-ink: 23 23 26;
-  --color-muted: 94 96 104;
-  --color-brand-50: 255 240 252;
-  --color-brand-100: 248 215 243;
-  --color-brand-500: 192 38 211;
-  --color-brand-600: 162 28 175;
-  --color-brand-700: 134 25 138;
+  --color-ink: 21 23 34;
+  --color-muted: 82 86 102;
+  --color-brand-50: 244 242 255;
+  --color-brand-100: 221 215 255;
+  --color-brand-500: 115 75 240;
+  --color-brand-600: 97 55 221;
+  --color-brand-700: 77 41 186;
   --color-warm: 248 249 250;
   --color-line: 216 220 225;
-  --color-focus: 192 38 211;
+  --color-focus: 115 75 240;
 
-  --font-sans: Inter, Arial, sans-serif;
-  --content-max: 80rem;
+  --font-sans: "Inter Variable", Arial, sans-serif;
+  --content-max: 84rem;
   --spacing-page-x: 1.25rem;
-  --spacing-page-x-lg: 2rem;
+  --spacing-page-x-lg: 3rem;
   --spacing-section-y: 4rem;
   --spacing-section-y-lg: 5rem;
   --radius-control: 0;
@@ -29,7 +29,7 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
 
   body {

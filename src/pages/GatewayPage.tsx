@@ -1,81 +1,37 @@
+import MobileApps from "../components/MobileApps";
+import { Link, useLocation } from "react-router-dom";
 import Container from "../components/Container";
-import PageHero from "../components/PageHero";
-import SectionHeading from "../components/SectionHeading";
+import ProductShowcase from "../components/ProductShowcase";
+import Dashboard from "../components/Dashboard";
+import Icon from "../components/Icon";
+import Visual from "../components/Visual";
 
 export default function GatewayPage() {
+  const { search } = useLocation();
   return (
     <>
-      <PageHero
-        title="A modular edge platform under development"
-        description="The gateway is the proposed shared edge platform for local device identity, policy and monitoring. This page presents a development concept only."
-        status="In development"
-      >
-        <a
-          href="mailto:support@3ttechgroup.com?subject=Gateway%20technical%20review"
-          className="inline-flex bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700"
-        >
-          Request a technical review
-        </a>
-      </PageHero>
-
-      <section className="border-b border-line bg-white">
-        <Container className="grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
+      <ProductShowcase product="gateway" />
+      <MobileApps key={search} />
+      <section className="bg-white">
+        <Container className="story-pair">
+          <Visual className="story-photo" name="apartment" />
           <div>
-            <SectionHeading
-              title="Gateway architecture"
-              description="The following visual is an original concept diagram, not a photograph or commercial product representation."
-            />
-            <p className="mt-6 text-sm leading-6 text-muted">
-              Product model, revision, dimensions, interfaces and power details
-              are intentionally omitted until approved evidence exists.
-            </p>
-          </div>
-          <div className="border border-line bg-warm p-6">
-            <div className="grid gap-4">
-              {["Local devices", "Gateway boundary", "Optional cloud"].map(
-                (label, index) => (
-                  <div
-                    key={label}
-                    className={`border bg-white p-5 ${
-                      index === 1 ? "border-brand-500" : "border-line"
-                    }`}
-                  >
-                    <p className="font-semibold">{label}</p>
-                    <p className="mt-2 text-sm leading-6 text-muted">
-                      {index === 0
-                        ? "Verified devices and local capabilities."
-                        : index === 1
-                          ? "Local registry, policy and scoped commands."
-                          : "Approved management and telemetry only."}
-                    </p>
-                  </div>
-                ),
-              )}
+            <h2 className="section-title">From the front door to the study.</h2>
+            <p className="intro">A door contact sends a change to the gateway. A lamp receives its evening schedule. Explore what each device would need for power and connectivity.</p>
+            <div className="mt-7 flex flex-wrap gap-6">
+              <Link className="story-link" to="/solutions/smart-home">Explore a home <Icon name="arrow" size={16} /></Link>
+              <Link className="story-link" to="/solutions/care-homes">Explore a care home <Icon name="arrow" size={16} /></Link>
             </div>
           </div>
         </Container>
       </section>
-
-      <section className="border-b border-line">
-        <Container className="py-16 sm:py-20">
-          <SectionHeading
-            title="No product claims without evidence"
-            description="The gateway page does not present a commercial availability date, price, stock level or qualification result."
-          />
-          <div className="mt-12 grid gap-px border border-line bg-line md:grid-cols-3">
-            {[
-              ["Specification", "Pending approved hardware and interface evidence."],
-              ["Compatibility", "Not yet qualified; exact model and firmware checks required."],
-              ["Commercial status", "Not available for purchase."],
-            ].map(([title, description]) => (
-              <article key={title} className="bg-white p-7">
-                <h3 className="font-semibold">{title}</h3>
-                <p className="mt-3 leading-7 text-muted">{description}</p>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <Dashboard />
+      <Container className="py-14 lg:py-20">
+        <h2 className="section-title">Hardware qualification</h2>
+        <p className="mt-5 max-w-2xl leading-7 text-muted">The render and 3D model illustrate a design concept. Port layout, power requirements and capabilities may change after engineering review.</p>
+        <p className="my-4 font-medium">Not available for purchase.</p>
+        <a className="story-link" href="mailto:support@3ttechgroup.com?subject=Gateway%20technical%20review">Request a technical review <Icon name="diagonal" size={16} /></a>
+      </Container>
     </>
   );
 }

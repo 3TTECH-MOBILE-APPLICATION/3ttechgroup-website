@@ -1,82 +1,53 @@
 import { Link, useParams } from "react-router-dom";
+import ButtonLink from "../components/ButtonLink";
 import Container from "../components/Container";
+import Cutaway from "../components/Cutaway";
+import Dashboard from "../components/Dashboard";
+import Icon from "../components/Icon";
 import PageHero from "../components/PageHero";
+import Reveal from "../components/Reveal";
+import ServiceStory from "../components/ServiceStory";
 import { solutions } from "../data/site";
+import SmartHomePage from "./SmartHomePage";
 
 export default function SolutionPage() {
   const { slug } = useParams();
-  const solution = solutions.find((item) => item.slug === slug);
+  const solution = solutions.find(item => item.slug === slug);
+  if (!solution) return <PageHero title="Solution not found" description="This solution is outside the current catalogue." />;
+  if (slug === "smart-home") return <SmartHomePage />;
 
-  if (!solution) {
-    return (
-      <PageHero
-        title="Solution not found"
-        description="This proposed solution route is not included in the current fixture set."
-      />
-    );
-  }
-
+  const care = slug === "care-homes";
+  const plan = `/configure?industry=${solution.slug}`;
   return (
     <>
-      <PageHero
-        title={solution.title}
-        description={solution.summary}
-        status={solution.status}
-      >
-        <a
-          href={`mailto:support@3ttechgroup.com?subject=${encodeURIComponent(solution.title)}%20enquiry`}
-          className="inline-flex bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700"
-        >
-          Discuss this solution
-        </a>
-      </PageHero>
-
-      <section className="border-b border-line bg-white">
-        <Container className="grid gap-12 py-section-y sm:py-section-y-lg lg:grid-cols-2">
-          <div>
-            <h2 className="text-3xl font-semibold">Practical workflow</h2>
-            <p className="mt-5 text-lg leading-8 text-muted">
-              A proposed workflow only. Every configuration requires a survey,
-              exact compatibility evidence and explicit approval.
-            </p>
-          </div>
-          <ol className="grid gap-4 sm:grid-cols-2">
-            {solution.workflow.map((step) => (
-              <li key={step} className="border border-line bg-warm p-6">
-                <p className="text-lg font-semibold leading-7">{step}</p>
-              </li>
+      {care ? <Cutaway industry="care-homes" /> : (
+        <PageHero image={solution.slug} title={solution.title} description={solution.summary}>
+          <ButtonLink to={plan}>Build your system <Icon name="arrow" size={17} /></ButtonLink>
+          <a href={`mailto:support@3ttechgroup.com?subject=${encodeURIComponent(solution.title)}%20enquiry`}
+            className="action border border-line hover:border-ink">Discuss this solution</a>
+        </PageHero>
+      )}
+      <ServiceStory solution={solution} />
+      {care && <Dashboard industry="care-homes" />}
+      <section className="border-t border-line bg-white">
+        <Container className="py-14 lg:py-20">
+          <div className="grid gap-9 md:grid-cols-2 lg:gap-20">
+            {[
+              { title: "Proposed equipment", rows: solution.hardware },
+              { title: "What needs review", rows: solution.constraints },
+            ].map(({ title, rows }) => (
+              <div key={title}>
+                <h2 className="text-2xl font-semibold">{title}</h2>
+                <Reveal as="ul" className="mt-5 divide-y divide-line border-y border-line text-muted">
+                  {rows.map(item => <li key={item} className="py-4">{item}</li>)}
+                </Reveal>
+              </div>
             ))}
-          </ol>
-        </Container>
-      </section>
-
-      <section>
-        <Container className="py-section-y sm:py-section-y-lg">
-          <div className="grid gap-4 md:grid-cols-2">
-            <article className="border border-line bg-white p-7">
-              <h2 className="text-2xl font-semibold">Hardware categories</h2>
-              <ul className="mt-5 space-y-3 text-muted">
-                {solution.hardware.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-            <article className="border border-line bg-white p-7">
-              <h2 className="text-2xl font-semibold">Constraints</h2>
-              <ul className="mt-5 space-y-3 text-muted">
-                {solution.constraints.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
           </div>
-          <div className="mt-10">
-            <Link
-              to="/compatibility"
-              className="font-semibold text-brand-700 hover:text-brand-600"
-            >
-              Check compatibility requirements →
-            </Link>
+          <div className="mt-10 flex flex-wrap items-center gap-6">
+            <ButtonLink to={plan}>Configure for {solution.shortTitle.toLowerCase()} <Icon name="arrow" size={17} /></ButtonLink>
+            {slug === "healthcare" && <Link className="story-link" to="/solutions/care-homes">Explore care home cabinets →</Link>}
+            <Link to="/compatibility" className="story-link">Check compatibility requirements →</Link>
           </div>
         </Container>
       </section>

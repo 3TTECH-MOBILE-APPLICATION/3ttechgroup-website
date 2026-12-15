@@ -1,79 +1,64 @@
-import PageHero from "../components/PageHero";
+import { useState } from "react";
+import { homeControls } from "../data/site";
+import { Link } from "react-router-dom";
 import Container from "../components/Container";
-import EditorialSplit from "../components/EditorialSplit";
-import SectionHeading from "../components/SectionHeading";
+import Cutaway from "../components/Cutaway";
+import Dashboard from "../components/Dashboard";
+import Icon from "../components/Icon";
+import Visual from "../components/Visual";
+
+function HomeRoutines() {
+  const [active, select] = useState(0);
+  const control = homeControls[active];
+  return (
+    <section className="bg-white" aria-labelledby="routines-title">
+      <Container className="story-pair">
+        <div>
+          <h2 className="section-title" id="routines-title">Heating, cooling and electricity</h2>
+          <p className="intro text-muted">Explore how a smart thermostat, smart AC and an electricity monitor could work with the gateway.</p>
+          <div className="choice-row mt-5" role="group" aria-label="Home routines">
+            {homeControls.map((item, index) => (
+              <button key={item.slug} aria-pressed={index === active} onClick={() => select(index)}>{item.label}</button>
+            ))}
+          </div>
+          <div aria-live="polite">
+            <div key={control.slug} className="enter">
+              <h3 className="mb-3 mt-6 text-2xl font-semibold">{control.headline}</h3>
+              <p className="leading-7 text-muted">{control.story}</p>
+              <Link className="story-link mt-5" to={`/shop/product/${control.slug}`}>
+                {control.name} <Icon name="arrow" size={16} />
+              </Link>
+            </div>
+          </div>
+        </div>
+        <Visual className="story-photo enter" key={control.slug} name={control.slug} />
+      </Container>
+    </section>
+  );
+}
 
 export default function SmartHomePage() {
   return (
     <>
-      <PageHero
-        title="A practical, local-first residential workflow"
-        description="A proposed residential pilot that brings cameras, sensors and alarms into one managed workflow without claiming that every device or configuration is qualified."
-      >
-        <a
-          href="mailto:support@3ttechgroup.com?subject=Smart%20home%20pilot%20enquiry"
-          className="inline-flex bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700"
-        >
-          Request a pilot discussion
-        </a>
-      </PageHero>
-
-      <section className="border-b border-line bg-white">
-        <Container className="py-section-y sm:py-section-y-lg">
-          <EditorialSplit
-            align="start"
-            primary={
-              <SectionHeading
-                title="Discover, connect, monitor and manage"
-                description="The proposed workflow begins with a survey and explicit device compatibility review. It is not a promise that every model, revision or firmware will work."
-              />
-            }
-            secondary={
-              <ol className="grid gap-4 sm:grid-cols-2">
-                {[
-                  ["Survey", "Assess coverage, power, network and the customer's intended workflow."],
-                  ["Compatibility review", "Check exact model, revision and firmware evidence."],
-                  ["Local onboarding", "Use verified identities and scoped policy."],
-                  ["Monitor", "Show clear local, cached, stale and unavailable states."],
-                ].map(([title, description]) => (
-                  <li key={title} className="border border-line bg-warm p-6">
-                    <h3 className="text-2xl font-semibold leading-tight">
-                      {title}
-                    </h3>
-                    <p className="mt-4 text-base leading-7 text-muted">
-                      {description}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            }
-          />
-        </Container>
-      </section>
-
-      <section className="border-b border-line">
-        <Container className="py-16 sm:py-20">
-          <SectionHeading
-            title="Qualified evidence comes before availability"
-            description="Device categories are proposed only. Each configuration requires separate evidence for power, network coverage, protocol support and environmental suitability."
-          />
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {[
-              ["Potential device categories", "PoE or Wi-Fi cameras, door sensors, sockets and independent alarm hardware."],
-              ["Local operation", "Local events and management remain the design objective."],
-              ["Coverage and power", "Wi-Fi, PoE, battery and solar assumptions require evidence."],
-              ["Privacy and consent", "Recording, alerts and data retention require explicit policy."],
-            ].map(([title, description]) => (
-              <article key={title} className="border border-line bg-white p-7">
-                <h3 className="text-2xl font-semibold leading-tight">{title}</h3>
-                <p className="mt-4 text-base leading-7 text-muted">
-                  {description}
-                </p>
-              </article>
-            ))}
+      <Cutaway industry="smart-home" />
+      <HomeRoutines />
+      <section className="bg-warm">
+        <Container className="story-pair">
+          <Visual className="story-photo" name="home-tablet" />
+          <div>
+            <h2 className="section-title">Settle in for the evening.</h2>
+            <p className="intro">The lounge lamp dims at a quarter past eight. The desk lamp switches off later. With a schedule stored on the gateway, either routine could run during an internet outage.</p>
+            <p className="my-6 leading-7 text-muted">For the planned residential pilot, we’ll check each model, fitting and wireless link. Camera placement and recording permissions need a separate review.</p>
+            <div className="flex flex-wrap gap-6">
+              <Link className="story-link" to="/shop/product/smart-bulb">Smart bulb <Icon name="arrow" size={16} /></Link>
+              <Link className="story-link" to="/shop/product/smart-socket">Smart socket <Icon name="arrow" size={16} /></Link>
+              <Link className="story-link" to="/compatibility">Check compatibility <Icon name="arrow" size={16} /></Link>
+              <Link className="story-link" to="/products/gateway?example=smart-home#mobile-apps">Gateway mobile app <Icon name="diagonal" size={16} /></Link>
+            </div>
           </div>
         </Container>
       </section>
+      <Dashboard industry="smart-home" />
     </>
   );
 }

@@ -1,126 +1,34 @@
+import MobileApps from "../components/MobileApps";
 import { Link } from "react-router-dom";
-import ButtonLink from "../components/ButtonLink";
 import Container from "../components/Container";
-import StatusBadge from "../components/StatusBadge";
-
-const solutions = [
-  {
-    title: "Smart home",
-    description:
-      "A local-first residential workflow for cameras, sensors and alarms.",
-    to: "/solutions/smart-home",
-  },
-  {
-    title: "Smart school",
-    description:
-      "Access, attendance and environmental monitoring with safeguarding constraints.",
-    to: "/solutions/smart-home",
-  },
-  {
-    title: "Commercial",
-    description:
-      "Multi-site security, access, energy and environmental monitoring.",
-    to: "/solutions/smart-home",
-  },
-];
+import Ecosystem from "../components/Ecosystem";
+import GatewayHero from "../components/GatewayHero";
+import Icon from "../components/Icon";
+import Industries from "../components/Industries";
+import Reveal from "../components/Reveal";
+import Visual from "../components/Visual";
 
 export default function HomePage() {
   return (
     <>
-      <section className="border-b border-line bg-white">
-        <Container className="grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+      <GatewayHero />
+      <Industries />
+      <Ecosystem />
+      <section className="bg-white">
+        <Container className="grid items-center gap-10 py-16 md:grid-cols-2 lg:gap-20">
+          <Reveal><Visual name="factory-tablet" className="w-full rounded-2xl" /></Reveal>
           <div>
-            <StatusBadge label="Platform in development" />
-            <h1 className="mt-7 max-w-4xl text-5xl font-semibold leading-[1.05] sm:text-7xl">
-              One gateway. A connected world.
-            </h1>
-            <p className="mt-7 max-w-2xl text-xl leading-8 text-muted">
-              A modular platform designed to connect, monitor and manage
-              compatible devices across homes, businesses and infrastructure.
+            <h2 className="section-title">Engineering services</h2>
+            <p className="my-5 leading-7 text-muted">
+              Our engineers and product managers help plan networks, build applications and bring connected systems together.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink to="/solutions/smart-home">
-                Explore smart home
-              </ButtonLink>
-              <ButtonLink
-                to="/products/gateway"
-                variant="secondary"
-              >
-                View gateway development
-              </ButtonLink>
-            </div>
-          </div>
-
-          <div>
-            <div className="grid gap-4">
-              {["Local devices", "Gateway", "Optional cloud"].map(
-                (label, index) => (
-                  <div
-                    key={label}
-                    className={`border border-line bg-white p-4 ${
-                      index === 1 ? "border-brand-500" : ""
-                    }`}
-                  >
-                    <p className="font-semibold">{label}</p>
-                    <p className="mt-2 text-sm leading-6 text-muted">
-                      {index === 0
-                        ? "Sensors, cameras and control devices."
-                        : index === 1
-                          ? "Local registry, policy and device identity."
-                          : "Remote management only when explicitly approved."}
-                    </p>
-                  </div>
-                ),
-              )}
-            </div>
-            <p className="mt-5 text-xs leading-5 text-muted">
-              Concept diagram. Hardware and cloud capabilities remain subject
-              to qualification.
-            </p>
+            <Link to="/services" className="inline-flex items-center gap-2 font-semibold text-brand-700">
+              Explore our services <Icon name="arrow" size={18} />
+            </Link>
           </div>
         </Container>
       </section>
-
-      <section>
-        <Container className="py-16 sm:py-20">
-          <div className="grid gap-6 md:grid-cols-3">
-            {solutions.map((solution) => (
-              <Link
-                key={solution.title}
-                to={solution.to}
-                className="border border-line bg-white p-6 hover:border-ink sm:p-8"
-              >
-                <h3 className="text-2xl font-semibold">
-                  {solution.title}
-                </h3>
-                <p className="mt-4 leading-7 text-muted">
-                  {solution.description}
-                </p>
-                <span className="mt-6 inline-block font-semibold text-brand-700">
-                  View proposed workflow →
-                </span>
-              </Link>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section>
-        <Container className="py-16 sm:py-20">
-          <div className="grid gap-8 md:grid-cols-3">
-            {[
-              ["Software engineering", "Custom applications, cloud and mobile delivery."],
-              ["Product management", "Discovery, planning and delivery support."],
-              ["Network engineering", "Secure, reliable and optimised infrastructure."],
-            ].map(([title, description]) => (
-              <article key={title}>
-                <h3 className="text-xl font-semibold">{title}</h3>
-                <p className="mt-3 leading-7 text-muted">{description}</p>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <MobileApps />
     </>
   );
 }

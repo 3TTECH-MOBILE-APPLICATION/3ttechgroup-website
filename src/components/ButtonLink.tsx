@@ -22,7 +22,7 @@ export default function ButtonLink({
   return (
     <Link
       to={to}
-      className={`inline-flex items-center justify-center px-5 py-3 font-semibold ${variantClasses} ${className}`}
+      className={`action ${variantClasses} ${className}`}
     >
       {children}
     </Link>

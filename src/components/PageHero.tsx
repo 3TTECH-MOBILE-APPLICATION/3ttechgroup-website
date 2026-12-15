@@ -1,42 +1,27 @@
 import type { ReactNode } from "react";
+import type { Asset } from "../data/media";
 import Container from "./Container";
-import StatusBadge from "./StatusBadge";
+import Visual from "./Visual";
 
 type PageHeroProps = {
-  eyebrow?: string;
   title: string;
   description: string;
-  status?: string;
+  image?: Asset;
   children?: ReactNode;
 };
 
 export default function PageHero({
-  eyebrow,
-  title,
-  description,
-  status,
-  children,
+  title, description, children, image = "engineering",
 }: PageHeroProps) {
   return (
     <section className="border-b border-line bg-white">
-      <Container className="py-16 sm:py-24">
-        <div className="max-w-4xl">
-          {status ? <StatusBadge label={status} /> : null}
-          {eyebrow ? (
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-600">
-              {eyebrow}
-            </p>
-          ) : null}
-          <h1
-            className={`${eyebrow ? "mt-5" : ""} text-5xl font-semibold leading-[1.05] sm:text-7xl`}
-          >
-            {title}
-          </h1>
-          <p className="mt-7 max-w-3xl text-xl leading-8 text-muted">
-            {description}
-          </p>
-          {children ? <div className="mt-9">{children}</div> : null}
+      <Container className="page-hero">
+        <div className="enter">
+          <h1>{title}</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{description}</p>
+          {children && <div className="mt-7 flex flex-wrap gap-3">{children}</div>}
         </div>
+        <Visual key={image} name={image} className="enter aspect-[3/2] w-full rounded-2xl object-cover" priority />
       </Container>
     </section>
   );

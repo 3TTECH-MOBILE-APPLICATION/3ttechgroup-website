@@ -1,3 +1,4 @@
+import Reveal from "./Reveal";
 import { Link } from "react-router-dom";
 import Container from "./Container";
 
@@ -13,29 +14,37 @@ export default function Footer() {
         </div>
         <div>
           <p className="text-sm font-semibold">Platform</p>
-          <div className="mt-4 grid gap-3 text-sm text-white/70">
+          <Reveal stagger className="mt-4 grid gap-3 text-sm text-white/70">
             <Link to="/solutions">Solutions</Link>
             <Link to="/products/gateway">Gateway</Link>
+            <Link to="/products/software">Software preview</Link>
+            <Link to="/configure">System configurator</Link>
             <Link to="/technology">Technology</Link>
             <Link to="/compatibility">Compatibility</Link>
-          </div>
+          </Reveal>
         </div>
         <div>
           <p className="text-sm font-semibold">Company</p>
-          <div className="mt-4 grid gap-3 text-sm text-white/70">
+          <Reveal stagger className="mt-4 grid gap-3 text-sm text-white/70">
             <Link to="/about">About</Link>
             <Link to="/services">Services</Link>
+            <Link to="/products/gateway#mobile-apps">Gateway mobile app</Link>
             <Link to="/partners/installers">Partners</Link>
             <Link to="/contact">Contact</Link>
-          </div>
+          </Reveal>
         </div>
         <div>
-          <p className="text-sm font-semibold">Development</p>
-          <p className="mt-4 text-sm leading-6 text-white/70">
-            Marketplace and checkout pages use clearly identified fixtures.
-            Live commerce is disabled.
-          </p>
+          <p className="text-sm font-semibold">Shop</p>
+          <Reveal stagger className="mt-4 grid gap-3 text-sm text-white/70">
+            <Link to="/shop">Browse hardware</Link>
+            <Link to="/basket">Quote basket</Link>
+            <a href="mailto:support@3ttechgroup.com">support@3ttechgroup.com</a>
+          </Reveal>
         </div>
+      </Container>
+      <Container className="flex justify-between gap-4 pb-7 text-xs text-white/70">
+        <span>© 3T Tech Group</span>
+        <a href="/licences.html">Licences</a>
       </Container>
     </footer>
   );

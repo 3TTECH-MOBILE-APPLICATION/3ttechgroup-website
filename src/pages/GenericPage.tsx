@@ -1,3 +1,5 @@
+import Reveal from "../components/Reveal";
+import Ecosystem from "../components/Ecosystem";
 import { Link, useParams } from "react-router-dom";
 import Container from "../components/Container";
 import PageHero from "../components/PageHero";
@@ -6,27 +8,9 @@ type GenericContent = {
   title: string;
   description: string;
   sections: { title: string; description: string }[];
-  image?: string;
 };
 
 const content: Record<string, GenericContent> = {
-  software: {
-    title: "Software",
-    description:
-      "Proposed software capabilities for local management and optional cloud services.",
-    sections: [
-      {
-        title: "Local management",
-        description:
-          "Local registry, identity, policy and device command boundaries.",
-      },
-      {
-        title: "Optional cloud",
-        description:
-          "Approved remote management and telemetry without weakening local authority.",
-      },
-    ],
-  },
   technology: {
     title: "Technology",
     description:
@@ -38,7 +22,7 @@ const content: Record<string, GenericContent> = {
           "Network medium, power, IP addressing and application protocol remain separate.",
       },
       {
-        title: "Local-first boundary",
+        title: "Local control",
         description:
           "Local ownership, commands and policy remain authoritative.",
       },
@@ -81,7 +65,7 @@ const content: Record<string, GenericContent> = {
   distributors: {
     title: "Distributor partners",
     description:
-      "A proposed route for approved first-party hardware distribution.",
+      "A proposed route for distributing approved 3T hardware.",
     sections: [
       {
         title: "Catalogue",
@@ -102,7 +86,7 @@ const content: Record<string, GenericContent> = {
     sections: [
       {
         title: "Support",
-        description: "Model-specific manuals and troubleshooting routes.",
+        description: "Manuals and troubleshooting guides for each model.",
       },
       {
         title: "Developers",
@@ -123,7 +107,7 @@ const content: Record<string, GenericContent> = {
       {
         title: "Technical review",
         description:
-          "Survey and evidence-led support for proposed configurations.",
+          "We review site surveys and test results for proposed configurations.",
       },
     ],
   },
@@ -158,58 +142,6 @@ const content: Record<string, GenericContent> = {
         title: "Release evidence",
         description:
           "Version, model, revision and release status are required.",
-      },
-    ],
-  },
-  about: {
-    title: "About 3TTechGroup",
-    description:
-      "Engineering capability for connected infrastructure, software and network projects.",
-    image: "/aboutImg.jpg",
-    sections: [
-      {
-        title: "Engineering",
-        description:
-          "Software, product management and network engineering capability.",
-      },
-      {
-        title: "Connected infrastructure",
-        description:
-          "A proposed universal gateway platform across multiple industries.",
-      },
-    ],
-  },
-  companies: {
-    title: "Companies",
-    description:
-      "The existing 3TTechGroup company and consultancy journey remains accessible.",
-    sections: [
-      {
-        title: "Company information",
-        description:
-          "Corporate details and existing service information.",
-      },
-      {
-        title: "Consultancy",
-        description:
-          "Project, product and network engineering support.",
-      },
-    ],
-  },
-  services: {
-    title: "Services",
-    description:
-      "Existing engineering services alongside the proposed infrastructure platform.",
-    sections: [
-      {
-        title: "Software engineering",
-        description:
-          "Custom applications, cloud and mobile delivery.",
-      },
-      {
-        title: "Network engineering",
-        description:
-          "Secure, reliable and optimised infrastructure.",
       },
     ],
   },
@@ -258,21 +190,13 @@ export default function GenericPage({ routeKey }: GenericPageProps) {
 
   return (
     <>
-      <PageHero title={item.title} description={item.description} />
-      {item.image ? (
-        <section className="border-b border-line bg-white">
-          <Container className="py-section-y sm:py-section-y-lg">
-            <img
-              src={item.image}
-              alt="3TTechGroup existing company imagery"
-              className="h-auto w-full border border-line"
-            />
-          </Container>
-        </section>
-      ) : null}
+      <PageHero title={item.title} description={item.description}
+        image={["technology", "developers", "downloads", "oem"].includes(routeKey ?? page ?? "") ? "technology" : "engineering"}
+      />
+      {routeKey === "technology" && <Ecosystem />}
       <section>
         <Container className="py-section-y sm:py-section-y-lg">
-          <div className="grid gap-4 md:grid-cols-2">
+          <Reveal stagger className="grid gap-4 md:grid-cols-2">
             {item.sections.map((section) => (
               <article key={section.title} className="border border-line bg-white p-7">
                 <h2 className="text-2xl font-semibold">{section.title}</h2>
@@ -281,7 +205,7 @@ export default function GenericPage({ routeKey }: GenericPageProps) {
                 </p>
               </article>
             ))}
-          </div>
+          </Reveal>
           <Link
             to="/contact"
             className="mt-10 inline-block font-semibold text-brand-700"

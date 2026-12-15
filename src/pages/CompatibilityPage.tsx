@@ -16,9 +16,9 @@ export default function CompatibilityPage() {
   return (
     <>
       <PageHero
+        image="technology"
         title="Hardware compatibility checker"
         description="Enter exact model, hardware revision and firmware details. This development fixture does not claim live compatibility."
-        status="Development fixture"
       />
       <section>
         <Container className="py-section-y sm:py-section-y-lg">

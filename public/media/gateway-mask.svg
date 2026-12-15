@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024">
+  <defs>
+    <filter id="soft" x="-30%" y="-40%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="54"/>
+    </filter>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".14" stop-color="white"/>
+      <stop offset=".85" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fade)" filter="url(#soft)" d="M55 430L460 188L1400 310L1490 540L1390 770L1110 864L275 825L32 670Z"/>
+  <path fill="white" d="M71 381 Q70 362 121 338L430 176Q492 143 575 153L1352 274Q1464 287 1459 330L1457 481Q1457 500 1438 517L1174 736Q1129 781 1015 762L167 591Q75 574 74 540Z" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+</svg>
